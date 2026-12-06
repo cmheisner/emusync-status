@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12141a">
+<meta name="robots" content="noindex">
+<title>EmuSync</title>
+<link rel="icon" href="icon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><img src="icon.svg" alt="" width="26" height="26"> EmuSync</div>
+  <span id="device" class="pill"></span>
+  <button id="refresh" class="ghost" title="Refresh" aria-label="Refresh">&#x21bb;</button>
+</header>
+
+<nav id="tabs">
+  <button data-tab="home" class="on">Home</button>
+  <button data-tab="library">Library</button>
+  <button data-tab="commands">Commands</button>
+</nav>
+
+<main>
+  <section id="lock" hidden>
+    <h2>Locked</h2>
+    <p class="muted">This page is encrypted. Enter the EmuSync passphrase (it's remembered on this device).</p>
+    <form id="lockform"><input id="pass" type="password" autocomplete="current-password" placeholder="Passphrase">
+      <button>Unlock</button></form>
+    <p id="lockerr" class="err"></p>
+  </section>
+
+  <section id="home" class="tab">
+    <div id="cards" class="cards"></div>
+    <h2>Recently played</h2>
+    <ul id="recent" class="list"></ul>
+    <h2>Systems</h2>
+    <div class="tablewrap"><table id="systems"></table></div>
+    <h2>Sync history</h2>
+    <ul id="history" class="list"></ul>
+    <h2>Conflicts &amp; backups</h2>
+    <ul id="conflicts" class="list"></ul>
+  </section>
+
+  <section id="library" class="tab" hidden>
+    <div class="filters">
+      <input id="q" type="search" placeholder="Search games" autocomplete="off">
+      <select id="sys"><option value="">All systems</option></select>
+    </div>
+    <div id="chips" class="chips"></div>
+    <p id="libcount" class="muted"></p>
+    <div id="games"></div>
+  </section>
+
+  <section id="commands" class="tab" hidden>
+    <p class="muted">Run these on the Deck in a terminal (Konsole). Tap to copy.</p>
+    <ul id="cmds" class="list cmds"></ul>
+    <h2>Docs</h2>
+    <ul id="docs" class="list"></ul>
+  </section>
+</main>
+
+<div id="job" hidden><div class="jobtext"></div><div class="bar"><div></div></div></div>
+<div id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mtitle">
+  <div class="mcard"><button class="ghost mclose" data-close aria-label="Close">&#x2715;</button><div id="modal-body"></div></div>
+</div>
+<div id="toast" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
